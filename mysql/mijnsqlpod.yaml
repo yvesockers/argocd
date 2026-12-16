@@ -19,6 +19,10 @@ spec:
           database: mydb
           username: myuser
           password: mypass123
+        service:
+          type: NodePort
+          nodePorts:
+            mysql: 30306
 
         primary:
           persistence:
