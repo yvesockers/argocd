@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://charts.bitnami.com/bitnami
     chart: mysql
-    targetRevision: "*"
+    targetRevision: latest
 
     helm:
       values: |
