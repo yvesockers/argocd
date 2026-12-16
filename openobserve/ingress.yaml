@@ -6,10 +6,10 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: openobserve.local
+  - host: 
     http:
       paths:
-      - path: /
+      - path: /5080
         pathType: Prefix
         backend:
           service:
