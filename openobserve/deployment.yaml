@@ -28,7 +28,7 @@ spec:
           value: admin@example.com
 
         - name: ZO_ROOT_USER_PASSWORD
-          value: admin123
+          value: MijnSterkWachtwoord123!
 
         volumeMounts:
         - name: data
