@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashy-config
+  namespace: dashy
+data:
+  conf.yml: |
+    pageInfo:
+      title: Mijn Homelab
+      description: Startpagina voor mijn Kubernetes-applicaties
+
+    appConfig:
+      theme: colorful
+
+    sections:
+      - name: Kubernetes
+        items:
+          - title: Argo CD
+            description: GitOps beheer
+            url: http://argocd.local
+
+          - title: Uptime Kuma
+            description: Monitoring van services
+            url: http://127.0.0.1:3001
+
+          - title: OpenObserve
+            description: Logs en observability
+            url: http://127.0.0.1:5080
+
+          - title: IRIS
+            description: InterSystems IRIS
+            url: http://127.0.0.1:52773/iris/csp/sys/UtilHome.csp
