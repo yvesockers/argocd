@@ -24,7 +24,7 @@ spec:
               protocol: TCP
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "VUL_HIER_JE_WACHTWOORD_IN"
+              value: "root123"
           volumeMounts:
             - name: mysql-data
               mountPath: /var/lib/mysql
