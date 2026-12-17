@@ -7,6 +7,9 @@ metadata:
 spec:
   replicas: 1
 
+  strategy:
+    type: Recreate
+
   selector:
     matchLabels:
       app: mysql
@@ -18,12 +21,38 @@ spec:
 
     spec:
       containers:
-      - name: mysql
-        image: mysql:8.0
+        - name: mysql
+          image: mysql:8.0
 
-        env:
-        - name: MYSQL_ROOT_PASSWORD
-          value: root123
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "root123"
 
-        ports:
-        - containerPort: 3306
+          ports:
+            - containerPort: 3306
+
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-data
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-data
+  namespace: mysql
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  storageClassName: standard
+
+  resources:
+    requests:
+      storage: 1Gi
