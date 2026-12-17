@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-web-1
+  labels:
+    app: website1
+spec:
+  containers:
+    - name: web
+      image: nginx:stable
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-web-2
+  labels:
+    app: website2
+spec:
+  containers:
+    - name: web
+      image: nginx:stable
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-web-3
+  labels:
+    app: website3
+spec:
+  containers:
+    - name: web
+      image: nginx:stable
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-web-4
+  labels:
+    app: website4
+spec:
+  containers:
+    - name: web
+      image: nginx:stable
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-web-5
+  labels:
+    app: website5
+spec:
+  containers:
+    - name: web
+      image: nginx:stable
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
