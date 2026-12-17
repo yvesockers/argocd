@@ -17,7 +17,7 @@ data:
         items:
           - title: Argo CD
             description: GitOps beheer
-            url: http://argocd.local
+            url: http://127.0.0.1:31917
 
           - title: Uptime Kuma
             description: Monitoring van services
