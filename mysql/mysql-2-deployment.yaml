@@ -24,10 +24,7 @@ spec:
               protocol: TCP
           env:
             - name: MYSQL_ROOT_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-2-auth
-                  key: root-password
+              value: "VUL_HIER_JE_WACHTWOORD_IN"
           volumeMounts:
             - name: mysql-data
               mountPath: /var/lib/mysql
