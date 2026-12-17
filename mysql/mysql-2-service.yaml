@@ -12,3 +12,4 @@ spec:
       protocol: TCP
       port: 3307
       targetPort: 3306
+      nodePort: 30307
