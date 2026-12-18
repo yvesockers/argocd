@@ -45,12 +45,3 @@ spec:
         limits:
           memory: 2Gi
           cpu: 1
-  volumes:
-    - name: etc
-      hostPath:
-        path: /data/pihole/etc
-        type: Directory
-    - name: dnsmasq
-      hostPath:
-        path: /data/pihole/dnsmasq.d
-        type: Directory
