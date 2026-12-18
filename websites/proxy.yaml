@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: websites-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /website1
+            pathType: Prefix
+            backend:
+              service:
+                name: website1
+                port:
+                  number: 80
+
+          - path: /website2
+            pathType: Prefix
+            backend:
+              service:
+                name: website2
+                port:
+                  number: 80
+
+          - path: /website3
+            pathType: Prefix
+            backend:
+              service:
+                name: website3
+                port:
+                  number: 80
+
+          - path: /website4
+            pathType: Prefix
+            backend:
+              service:
+                name: website4
+                port:
+                  number: 80
+
+          - path: /website5
+            pathType: Prefix
+            backend:
+              service:
+                name: website5
+                port:
+                  number: 80
