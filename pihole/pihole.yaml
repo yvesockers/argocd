@@ -1,47 +1,85 @@
 apiVersion: v1
-kind: Pod
+kind: Namespace
+metadata:
+  name: pihole
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pihole-data
+  namespace: pihole
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: pihole
   namespace: pihole
 spec:
-  hostNetwork: true
-  dnsPolicy: "None"
-  dnsConfig:
-    nameservers:
-      # upstream DNS used by pihole.
-      - 1.1.1.1
-  containers:
-    - name: pihole
-      # https://hub.docker.com/r/pihole/pihole/tags
-      image: pihole/pihole:2021.10
-      imagePullPolicy: IfNotPresent
-      env:
-        - name: TZ
-          value: "America/Los_Angeles"
-        - name: WEBPASSWORD
-          value: <CUSTOMIZE>
-      securityContext:
-        privileged: true
-      ports:
-        - containerPort: 53
-          protocol: TCP
-        - containerPort: 53
-          protocol: UDP
-        - containerPort: 67
-          protocol: UDP
-        - containerPort: 80
-          protocol: TCP
-        - containerPort: 443
-          protocol: TCP
-      volumeMounts:
-        - name: etc
-          mountPath: /etc/pihole
-        - name: dnsmasq
-          mountPath: /etc/dnsmasq.d
-      resources:
-        requests:
-          memory: 128Mi
-          cpu: 100m
-        limits:
-          memory: 2Gi
-          cpu: 1
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pihole
+  template:
+    metadata:
+      labels:
+        app: pihole
+    spec:
+      containers:
+        - name: pihole
+          image: pihole/pihole:2025.02.4
+          ports:
+            - name: dns-udp
+              containerPort: 53
+              protocol: UDP
+            - name: dns-tcp
+              containerPort: 53
+              protocol: TCP
+            - name: web
+              containerPort: 80
+              protocol: TCP
+          env:
+            - name: TZ
+              value: Etc/UTC
+            - name: FTLCONF_dns_listeningMode
+              value: all
+            - name: FTLCONF_webserver_api_password
+              valueFrom:
+                secretKeyRef:
+                  name: pihole-admin
+                  key: password
+          volumeMounts:
+            - name: pihole-data
+              mountPath: /etc/pihole
+      volumes:
+        - name: pihole-data
+          persistentVolumeClaim:
+            claimName: pihole-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pihole
+  namespace: pihole
+spec:
+  type: ClusterIP
+  selector:
+    app: pihole
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: dns-udp
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: dns-tcp
+      protocol: TCP
+    - name: web
+      port: 80
+      targetPort: web
+      protocol: TCP
