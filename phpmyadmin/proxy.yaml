@@ -7,10 +7,10 @@ spec:
   rules:
     - http:
         paths:
-          - path: /phpmyadmin
+          - path: /mysql
             pathType: Prefix
             backend:
               service:
-                name: phpmyadmin
+                name: mysql
                 port:
                   number: 80
