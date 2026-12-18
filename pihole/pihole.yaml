@@ -1,85 +1,24 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: pihole
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: pihole-data
-  namespace: pihole
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 2Gi
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  labels:
+    app: pihole
   name: pihole
-  namespace: pihole
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: pihole
+  strategy: {}
   template:
     metadata:
       labels:
         app: pihole
     spec:
       containers:
-        - name: pihole
-          image: pihole/pihole:2025.02.4
-          ports:
-            - name: dns-udp
-              containerPort: 53
-              protocol: UDP
-            - name: dns-tcp
-              containerPort: 53
-              protocol: TCP
-            - name: web
-              containerPort: 80
-              protocol: TCP
-          env:
-            - name: TZ
-              value: Etc/UTC
-            - name: FTLCONF_dns_listeningMode
-              value: all
-            - name: FTLCONF_webserver_api_password
-              valueFrom:
-                secretKeyRef:
-                  name: pihole-admin
-                  key: password
-          volumeMounts:
-            - name: pihole-data
-              mountPath: /etc/pihole
-      volumes:
-        - name: pihole-data
-          persistentVolumeClaim:
-            claimName: pihole-data
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: pihole
-  namespace: pihole
-spec:
-  type: ClusterIP
-  selector:
-    app: pihole
-  ports:
-    - name: dns-udp
-      port: 53
-      targetPort: dns-udp
-      protocol: UDP
-    - name: dns-tcp
-      port: 53
-      targetPort: dns-tcp
-      protocol: TCP
-    - name: web
-      port: 80
-      targetPort: web
-      protocol: TCP
+      - image: pihole/pihole:latest
+        name: pihole
+        ports:
+        - containerPort: 80
+        resources: {}
+status: {}
