@@ -11,6 +11,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: website1
+                name: phpmyadmin
                 port:
                   number: 80
