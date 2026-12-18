@@ -1,25 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    app: grafana
   name: grafana
-  namespace: grafana
+  namespace: default
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: grafana
-  strategy: {}
   template:
     metadata:
       labels:
         app: grafana
     spec:
       containers:
-      - image: grafana/grafana
-        name: grafana
-        ports:
-        - containerPort: 3000
-        resources: {}
-status: {}
+        - name: grafana
+          image: grafana/grafana:latest
+          ports:
+            - containerPort: 3000
